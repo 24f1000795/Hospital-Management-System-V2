@@ -296,7 +296,7 @@ This project is for educational purposes.
 
 ## Author
 
-Your Name - [Your Email]
+Kalpana Pal - 24f1000795@ds.study.iitm.ac.in
 
 ## Acknowledgments
 
