@@ -21,7 +21,7 @@
             </div>
           </div>
           <div class="col-lg-6">
-            <img src="https://via.placeholder.com/600x400/0d6efd/ffffff?text=Hospital+Management" 
+            <img src="/images/hero.png" 
                  alt="Hospital" 
                  class="img-fluid rounded shadow-lg">
           </div>
