@@ -91,7 +91,7 @@
 
         <div class="row g-4">
           <!-- Recent Activity or Quick Links -->
-          <div class="col-md-6">
+          <div class="col-md-12">
             <div class="card h-100">
               <div class="card-header bg-white">
                 <h5 class="mb-0">Quick Actions</h5>
@@ -108,30 +108,6 @@
                     <i class="bi bi-people me-2"></i> View Patient Records
                   </router-link>
                 </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-md-6">
-            <div class="card h-100">
-              <div class="card-header bg-white">
-                <h5 class="mb-0">System Summary</h5>
-              </div>
-              <div class="card-body">
-                <ul class="list-group list-group-flush">
-                  <li class="list-group-item d-flex justify-content-between align-items-center">
-                    Completed Appointments
-                    <span class="badge bg-success rounded-pill">{{ stats.completed_appointments || 0 }}</span>
-                  </li>
-                  <li class="list-group-item d-flex justify-content-between align-items-center">
-                    Total Revenue (Simulated)
-                    <span class="fw-bold text-success">$ {{ (stats.completed_appointments * 50).toFixed(2) }}</span>
-                  </li>
-                  <li class="list-group-item d-flex justify-content-between align-items-center">
-                    Active Users
-                    <span class="badge bg-info rounded-pill">{{ stats.total_doctors + stats.total_patients + 1 }}</span>
-                  </li>
-                </ul>
               </div>
             </div>
           </div>

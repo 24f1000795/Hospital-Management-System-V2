@@ -12,12 +12,19 @@
               Book appointments, manage medical records, and connect with healthcare professionals seamlessly.
             </p>
             <div class="d-flex gap-3">
-              <router-link to="/login" class="btn btn-primary btn-lg">
-                <i class="bi bi-box-arrow-in-right"></i> Login
-              </router-link>
-              <router-link to="/register" class="btn btn-outline-primary btn-lg">
-                <i class="bi bi-person-plus"></i> Register as Patient
-              </router-link>
+              <template v-if="!authStore.isAuthenticated">
+                <router-link to="/login" class="btn btn-primary btn-lg">
+                  <i class="bi bi-box-arrow-in-right"></i> Login
+                </router-link>
+                <router-link to="/register" class="btn btn-outline-primary btn-lg">
+                  <i class="bi bi-person-plus"></i> Register as Patient
+                </router-link>
+              </template>
+              <template v-else>
+                <router-link :to="`/${authStore.userRole}/dashboard`" class="btn btn-primary btn-lg">
+                  <i class="bi bi-speedometer2"></i> Go to Dashboard
+                </router-link>
+              </template>
             </div>
           </div>
           <div class="col-lg-6">
@@ -83,9 +90,16 @@
       <div class="container text-center">
         <h2 class="mb-4">Ready to Get Started?</h2>
         <p class="lead mb-4">Join thousands of patients who trust our healthcare management system.</p>
-        <router-link to="/register" class="btn btn-primary btn-lg">
-          Register Now <i class="bi bi-arrow-right"></i>
-        </router-link>
+        <template v-if="!authStore.isAuthenticated">
+          <router-link to="/register" class="btn btn-primary btn-lg">
+            Register Now <i class="bi bi-arrow-right"></i>
+          </router-link>
+        </template>
+        <template v-else>
+          <router-link :to="`/${authStore.userRole}/dashboard`" class="btn btn-primary btn-lg">
+            Go to Dashboard <i class="bi bi-arrow-right"></i>
+          </router-link>
+        </template>
       </div>
     </div>
   </div>
@@ -94,17 +108,9 @@
 <script setup>
 import { useAuthStore } from '@/stores/auth'
 import { useRouter } from 'vue-router'
-import { onMounted } from 'vue'
 
 const authStore = useAuthStore()
 const router = useRouter()
-
-onMounted(() => {
-  // Redirect to dashboard if already logged in
-  if (authStore.isAuthenticated) {
-    router.push(`/${authStore.userRole}/dashboard`)
-  }
-})
 </script>
 
 <style scoped>
